@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LOGBOOK — Practical Training System</title>
+  <meta name="description" content="Modern internship logbook system for students, industrial supervisors, and administrators." />
+
+  <!-- Bold Geometric Grotesque + Clean Neo-Grotesk Fonts (matches website_v2.mp4) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/styles.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+</head>
+<body>
+  <!-- TOP NAVBAR (Mirrors website_v2.mp4 00:23 - 00:24) -->
+  <header class="navbar" id="navbar">
+    <a href="#hero" class="nav-brand" aria-label="Logbook Home">
+      <svg class="brand-mark" viewBox="0 0 28 28" fill="none">
+        <path d="M14 2L26 14L14 26L2 14L14 2Z" fill="#52310E"/>
+        <path d="M14 8L20 14L14 20L8 14L14 8Z" fill="#CF801A"/>
+      </svg>
+    </a>
+
+    <nav class="nav-center" id="navLinks" aria-label="Primary navigation">
+      <!-- Populated dynamically per role -->
+    </nav>
+
+    <div class="nav-actions">
+      <button class="btn btn-subtle" id="btnAccountMenu">Sign In</button>
+      <button class="btn btn-lime" id="btnNavPrimary">+ New Log</button>
+    </div>
+  </header>
+
+  <main id="appMain">
+    <!-- 1. MONUMENTAL KINETIC HERO (Mirrors website_v2.mp4 00:00 & 00:24) -->
+    <section class="hero" id="hero">
+      <div class="hero-top-note" id="heroTopNote">
+        <p>Log daily industrial tasks or verify weekly reports — the workflow is yours.</p>
+        <p>Take the first step toward a verified practical training record.</p>
+      </div>
+
+      <h1 class="hero-mega-title" id="heroMegaTitle">
+        <span class="line-1">LOGBOOK</span>
+        <span class="line-2">INTO THE</span>
+        <span class="line-3">FUTURE</span>
+      </h1>
+
+      <div class="hero-bottom-grid">
+        <div class="hero-left-mark">
+          <svg class="hero-v-mark" viewBox="0 0 84 62" fill="none">
+            <path d="M0 0H21L42 40L63 0H84L49 62H35L0 0Z" fill="#607A35"/>
+          </svg>
+          <div class="role-switcher-bar" id="heroRoleSwitcher">
+            <!-- Student / Supervisor / Admin quick switch -->
+          </div>
+        </div>
+
+        <div class="hero-blurbs">
+          <p>Record daily work tasks, logged hours, and weekly photo evidence cleanly from any device.</p>
+          <p>Get one-click weekly supervisor approval and export your official A4 practical training PDF.</p>
+        </div>
+
+        <!-- Floating Matte-Black Interactive Phone Mockup (Mirrors 00:00 & 00:24) -->
+        <div class="phone-mockup hero-phone" id="heroPhoneCard">
+          <!-- Populated dynamically with live hours & sparkline chart -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. DYNAMIC WORKSPACE & EDITORIAL SHOWCASE SECTIONS -->
+    <div id="workspaceContainer"></div>
+  </main>
+
+  <!-- WEEK DETAIL DRAWER / INSPECTOR -->
+  <div class="inspector-backdrop" id="weekInspector" aria-hidden="true">
+    <div class="inspector-drawer" id="weekInspectorContent"></div>
+  </div>
+
+  <!-- MODAL SYSTEM (Auth / Log Entry / Training Info / Lightbox) -->
+  <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
+    <div class="modal-card" id="modalCard" role="dialog" aria-modal="true">
+      <button class="modal-close" id="modalCloseBtn" aria-label="Close modal">&times;</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATIONS -->
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <!-- MONUMENTAL BLACK & ELECTRIC LIME FOOTER (Mirrors website_v2.mp4 00:21 - 00:22) -->
+  <footer class="mega-footer">
+    <div class="mega-footer-card">
+      <div class="mega-wordmark" aria-hidden="true">LOGBOOK</div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <a href="#hero">Overview</a>
+          <a href="#feature-showcase">Features</a>
+          <a href="#workspace-main">Dashboard</a>
+          <a href="#hours-analytics">Analytics</a>
+        </div>
+        <div class="footer-col">
+          <h4>Portals</h4>
+          <button class="footer-link-btn" data-footer-role="intern">Student Portal</button>
+          <button class="footer-link-btn" data-footer-role="supervisor">Supervisor Desk</button>
+          <button class="footer-link-btn" data-footer-role="admin">Admin Directory</button>
+        </div>
+        <div class="footer-col">
+          <h4>Tools</h4>
+          <button class="footer-link-btn" id="btnFooterLog">Submit Work Log</button>
+          <button class="footer-link-btn" id="btnFooterTraining">My Training Info</button>
+          <button class="footer-link-btn" id="btnFooterExport">Export Official PDF</button>
+        </div>
+        <div class="footer-col">
+          <h4>Account</h4>
+          <button class="footer-link-btn" id="btnFooterAccount">Sign In / Switch</button>
+          <button class="footer-link-btn" id="btnFooterReset">Reset Sample Data</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
