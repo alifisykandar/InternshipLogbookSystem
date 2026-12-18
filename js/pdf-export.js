@@ -69,7 +69,17 @@ export async function exportLogbookPDF(student, logs, singleWeekNum = null) {
   const contentW = pageW - margin * 2;
 
   // ---------------- COVER PAGE ----------------
-  let y = 32;
+  let y = 24;
+  const logoImg = await loadImageAsJpegDataUrl('assets/uitm-logo-theme.png');
+  if (logoImg) {
+    const logoW = 24;
+    const logoH = logoW * logoImg.ratio;
+    doc.addImage(logoImg.dataUrl, 'JPEG', (pageW - logoW) / 2, y, logoW, logoH);
+    y += logoH + 10;
+  } else {
+    y = 32;
+  }
+
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(15);
   doc.setTextColor(20, 20, 20);
@@ -279,6 +289,7 @@ function openPrintableFallback(student, weeks) {
     .sig span { position: absolute; bottom: -18px; width: 100%; text-align: center; font-size: 10px; color: #666; }
   </style></head><body>
     <div class="cover">
+      <img src="assets/uitm-logo-theme.png" alt="UiTM Logo" style="height:84px;margin:0 auto 14px;display:block;" />
       <h1>${student.institutionLine1 || 'UNIVERSITI TEKNOLOGI MARA'}</h1>
       <h1>${student.institutionLine2 || 'CAWANGAN MELAKA'}</h1>
       <h1>${student.institutionLine3 || 'KAMPUS JASIN'}</h1>
